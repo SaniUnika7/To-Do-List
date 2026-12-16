@@ -1,0 +1,204 @@
+@import url("https://fonts.googleapis.com/css2?family=Comic+Relief:wght@400;700&family=Playwrite+VN+Guides&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap");
+
+* {
+  font-family: "Comic Relief", system-ui;
+  font-weight: 400;
+  font-style: normal;
+}
+
+body {
+  background-color: #8bbf78;
+  margin: 0;
+  width: 100%;
+}
+header {
+    width: 100%;
+  padding: 20px;
+  font-family: "Comic Relief", system-ui;
+  font-weight: 700;
+  font-style: normal;
+  font-size: xx-large;
+  background-color: #649bde;
+  color: #f0e1ad;
+  -webkit-text-stroke: 1px black;
+}
+.task-add {
+  display: flex;
+  gap: 20vw;
+  color: #b4185c;
+}
+#task-adder{
+    width: 50px;
+}
+.add-task {
+  background-color: #c98cca;
+  border: 2px solid black;
+  border-radius: 45px;
+  color: #f0e1ad;
+  font-size: xx-large;
+   -webkit-text-stroke: 1px black;
+   width: 100%;
+}
+main {
+  margin: 2vh;
+}
+.task-display {
+    color: #b4185c;
+}
+/* Custom Checkbox */
+.task-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    background-color: #c98cca;
+    border-radius: 20px;
+    margin: 0 0 5px 0;
+    padding: 5px 5px 5px 15px;
+    width: 40%;
+    border: 3px solid black;
+}
+.task-name{
+    display: inline-block;
+    width: 50%;
+    font-size: larger;
+}
+
+.task-check {
+  appearance: none;
+  width: 30px;
+  height: 30px;
+  cursor: pointer;
+  background: transparent;
+  border: 2px solid #555;
+  border-radius: 4px;
+}
+
+.task-check::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  transform: scale(0);
+  transition: transform 0.15s ease-in-out;
+}
+
+.task-check:checked {
+  background-image: url("https://static.vecteezy.com/system/resources/previews/027/209/351/large_2x/cute-cat-paw-all-black-free-png.png");
+  background-size: 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  border: none;
+  overflow: visible;
+}
+
+.task-check:checked::before {
+  transform: scale(1);
+}
+
+#task-counter{
+    font-size: x-large;
+}
+aside{
+    display: inline;
+    background-color: #cbbe45;
+    height: 70vh;
+    width: 50vw;
+    position: absolute;
+    margin: 2vw 1vw 0 45vw;
+    border-radius: 20px;
+    border: 5px solid black;
+    padding: 10px;
+}
+.note{
+    height: 100%;
+    width: 100%;
+    border-radius: 20px;
+    background-color: transparent;
+    padding: 5px;
+    border: none;
+    outline: none;
+    font-size: x-large;
+    color: #B4185C;
+}
+.note:focus{
+    outline: none;
+    border: none;
+}
+
+dialog{
+    height: 30vh;
+    width: 60vh;
+    background-color: #649bde;
+}
+dialog .task{
+    height: 7vh;
+    width: 25vw;
+    margin: 3vh 0 0 0;
+    border: 3px solid black;
+    border-radius: 5px;
+    font-size: larger;
+}
+dialog .task:focus{
+    outline: none;
+}
+.add-btn{
+    display: none;
+}
+.close-btn{
+    position: absolute;
+    margin: -15% 0 0 0;
+    height: 20%;
+    width: 10%;
+}
+.taskRemove{
+    margin-left: 15vw;
+    border: 2px solid black;
+    border-radius: 5px;
+    background-color: #649bde;
+    color: #f0e1ad;
+    font-weight: bolder;
+}
+@media (max-width: 880px) {
+    aside{
+        height: 60vh;
+        width: 45vw;
+        margin-top: 15vh;
+    }
+
+}
+@media (max-width: 490px) {
+    header{
+        width: 91.3vw;
+    }
+    main{
+        width: fit-content;
+    }
+    .task-label{
+        width: 90%;
+    }
+    aside{
+        display: none;
+    }
+    .open-note{
+        opacity: 1;
+        height: 10vh;
+        width: 100%;
+        border: 3px solid black;
+        border-radius: 20px;
+        background-color: #cbbe45;
+        font-size: larger;
+        font-weight: bold;
+        color: #b4185c;
+    }
+    dialog .task{
+        width: 70vw;
+    }
+}
+@media (min-width: 490px) {
+    .open-note{
+        display: none;
+    }
+}
+.noteToggle{
+    height: 100vh;
+}
