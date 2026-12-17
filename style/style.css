@@ -199,6 +199,3 @@ dialog .task:focus{
         display: none;
     }
 }
-.noteToggle{
-    height: 100vh;
-}

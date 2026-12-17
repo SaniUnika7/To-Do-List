@@ -1,5 +1,6 @@
 //Creating an array of tasks in global to store all the task inputs and storing them in localstorage
 let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+let note = localStorage.getItem("note") || "";
 
 //Declaring value of leng (Length of tasks)
 let leng = tasks.length;
@@ -14,7 +15,7 @@ let taskRem = checkboxes.filter((value) => value === false);
 
 //Getting the value of note
 function saveNote() {
-  let note = JSON.parse(localStorage.getItem("note")) || "";
+  note = localStorage.getItem("note") || "";
   localStorage.setItem("note", note);
 }
 
@@ -62,7 +63,6 @@ function display() {
       `<label for='task-check${index}' class='task-label' id='task-label${index}'> <input type='checkbox' id='task-check${index}' class='task-check'> <div class='task-name'>` +
       task +
       `</div> <button onclick='taskRemove(${index})' id='taskRemove' class='taskRemove'>X</button> <br> </label> `;
-    document.getElementById("note").value = localStorage.getItem("note") || "";
     document.getElementById(`task-check${index}`).checked =
       checkboxes[index] === true;
     document.getElementById(`task-check${index}`).checked;
@@ -123,12 +123,10 @@ document.getElementById("task").addEventListener("keydown", function (event) {
 
 //Saves each time a note is entered
 document.getElementById("note").addEventListener("input", function () {
-  localStorage.setItem("note", note.value);
+  localStorage.setItem("note", this.value);
 });
 
 //Calls the display function
 display();
 
-function openNote() {
-  document.getElementById("note").classList.toggle("noteToggle");
-}
+document.getElementById("note").value = note;
