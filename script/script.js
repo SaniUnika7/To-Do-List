@@ -6,7 +6,7 @@ let note = localStorage.getItem("note") || "";
 let leng = tasks.length;
 
 //Declaring checkbox array
-checkboxes = JSON.parse(localStorage.getItem("checkboxes") || []);
+checkboxes = JSON.parse(localStorage.getItem("checkboxes")) || [];
 let checks = 0;
 
 //Declaring variable for remaining tasks
@@ -41,7 +41,7 @@ function check(index) {
 const dialog = document.getElementById("task-input");
 function addTask() {
   document.getElementById("dialoghead").innerHTML =
-    `Enter your ${taskRem.length + 1} task`;
+    `Enter your ${leng + 1} task`;
   dialog.showModal();
 }
 
@@ -93,7 +93,7 @@ function add() {
   var task = document.getElementById("task").value;
   tasks.push(task);
   localStorage.setItem("tasks", JSON.stringify(tasks));
-  task = document.getElementById("task").value = "";
+  
   tasks.forEach(function (task, index) {
     document.getElementById("task-display").innerHTML +=
       `<label for='task-check${index}' class='task-label' id='task-label${index}'> <input type='checkbox' id='task-check${index}' class='task-check'> <div class='task-name'>` +
@@ -101,9 +101,12 @@ function add() {
       `</div> <button onclick='taskRemove(${index})' id='taskRemove' class='taskRemove'>X</button> <br> </label> `;
     document.getElementById("note").value = localStorage.getItem("note") || "";
   });
+  task = document.getElementById("task").value = "";
   dialog.close();
   checkboxes.push(false);
   localStorage.setItem("checkboxes", JSON.stringify(checkboxes));
+  leng = tasks.length;
+
   display();
   check();
 }
@@ -117,6 +120,7 @@ function closeTask() {
 document.getElementById("task").addEventListener("keydown", function (event) {
   if (event.key === "Enter") {
     event.preventDefault();
+    leng = tasks.length;
     add();
   }
 });
